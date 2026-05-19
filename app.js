@@ -2,6 +2,7 @@ let gameSeq = [];
 let userSeq = [];
 
 let started = false;
+let acceptingInput = false;
 let level = 0;
 let highscore = 0;
 
@@ -22,6 +23,7 @@ function gameFlash(btn) {
     btn.classList.add("flash");
     setTimeout(function(){
         btn.classList.remove("flash");
+        acceptingInput = true;
     },250);
 }
 
@@ -43,49 +45,48 @@ function levelUp() {
     let randcol = color[randidx];
     let randbtn = document.querySelector(`.${randcol}`);
     gameSeq.push(randcol);
-    console.log(gameSeq);
     gameFlash(randbtn);
 }
   
-function chackAns(idx) {
-
-    if(userSeq[idx] === gameSeq[idx]) {
-        if(userSeq.length == gameSeq.length)  {
-            setTimeout(levelUp,750);
-        } 
-    } else {
-        if(highscore>level){
-            highscore = highscore;
-        } else {
-            highscore = level;
-        }
-        h2.innerText = `Game Over! Press any key to start\nYour Score is ${level}\nHighest score is ${highscore}`;
+function checkAnswer(idx) {
+    if (userSeq[idx] !== gameSeq[idx]) {
+        const score = level - 1;
+        highscore = Math.max(highscore, score);
+        h2.innerText = `Game Over! Press any key to start\nYour Score is ${score}\nHighest score is ${highscore}`;
         reset();
-        document.querySelector("body").style.backgroundColor = "red";
+        document.body.style.backgroundColor = "red";
         setTimeout(function(){
-            document.querySelector("body").style.backgroundColor = "#fff";
+            document.body.style.backgroundColor = "";
         },150);
+        return;
     }
-    
+
+    if (userSeq.length === gameSeq.length) {
+        acceptingInput = false;
+        setTimeout(levelUp, 750);
+    }
 }
 
 function btnPress() {
+    if (!acceptingInput) return;
+
     let btn = this;
     userFlash(btn);
 
     let userColor = btn.getAttribute("id");
 
     userSeq.push(userColor);
-    chackAns(userSeq.length-1);
+    checkAnswer(userSeq.length - 1);
 }
 
 let allbtns = document.querySelectorAll(".btn");
-for(btn of allbtns) {
+for (const btn of allbtns) {
     btn.addEventListener("click",btnPress);
 }
 
 function reset() {
     started = false;
+    acceptingInput = false;
     gameSeq = [];
     userSeq = [];
     level = 0;
