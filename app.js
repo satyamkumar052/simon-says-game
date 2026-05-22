@@ -1,5 +1,5 @@
 let gameSeq = [];
-let userSeq = [];
+let step = 0;
 
 let started = false;
 let acceptingInput = false;
@@ -36,7 +36,7 @@ function userFlash(btn) {
 }
 
 function levelUp() {
-    userSeq = [];
+    step = 0;
     level++;
     
     h2.innerText = `Level ${level}`;
@@ -48,8 +48,8 @@ function levelUp() {
     gameFlash(randbtn);
 }
   
-function checkAnswer(idx) {
-    if (userSeq[idx] !== gameSeq[idx]) {
+function checkAnswer(color) {
+    if (color !== gameSeq[step]) {
         const score = level - 1;
         highscore = Math.max(highscore, score);
         h2.innerText = `Game Over! Press any key to start\nYour Score is ${score}\nHighest score is ${highscore}`;
@@ -61,7 +61,8 @@ function checkAnswer(idx) {
         return;
     }
 
-    if (userSeq.length === gameSeq.length) {
+    step++;
+    if (step === gameSeq.length) {
         acceptingInput = false;
         setTimeout(levelUp, 750);
     }
@@ -70,13 +71,8 @@ function checkAnswer(idx) {
 function btnPress() {
     if (!acceptingInput) return;
 
-    let btn = this;
-    userFlash(btn);
-
-    let userColor = btn.getAttribute("id");
-
-    userSeq.push(userColor);
-    checkAnswer(userSeq.length - 1);
+    userFlash(this);
+    checkAnswer(this.id);
 }
 
 let allbtns = document.querySelectorAll(".btn");
@@ -88,6 +84,6 @@ function reset() {
     started = false;
     acceptingInput = false;
     gameSeq = [];
-    userSeq = [];
+    step = 0;
     level = 0;
 }
