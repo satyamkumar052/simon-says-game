@@ -7,17 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Simon Says Game.</h1>
-    <h2>Press any key to start the Game</h2>
+    <h1>Simon Says Game</h1>
+    <h2 aria-live="polite">Press a key or tap Start</h2>
+    <button id="start" type="button">Start</button>
 
     <div class="btn-container">
         <div class="line-one">
-            <div class="btn red" type="button" id="red">1</div>
-            <div class="btn yellow" type="button" id="yellow">2</div>
+            <button class="btn red" type="button" id="red" aria-label="1 red">1</button>
+            <button class="btn yellow" type="button" id="yellow" aria-label="2 yellow">2</button>
         </div>
         <div class="line-two">
-            <div class="btn green" type="button" id="green">3</div>
-            <div class="btn purple" type="button" id="purple">4</div>
+            <button class="btn green" type="button" id="green" aria-label="3 green">3</button>
+            <button class="btn purple" type="button" id="purple" aria-label="4 purple">4</button>
         </div>
     </div>
 

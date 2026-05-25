@@ -6,16 +6,31 @@ let acceptingInput = false;
 let level = 0;
 let highscore = 0;
 
-let h2 = document.querySelector("h2");
+const h2 = document.querySelector("h2");
+const startButton = document.querySelector("#start");
+const pads = Array.from(document.querySelectorAll(".btn"));
 
-let  color = ["yellow","red","green","purple"];
+function startGame() {
+    if (started) return;
+    started = true;
+    startButton.disabled = true;
+    startButton.textContent = "Playing";
+    levelUp();
+}
 
-document.addEventListener("keypress",function(){
-    if(started == false) {
-        console.log("Game Started");
-        started = true;
-        
-        levelUp();
+startButton.addEventListener("click", startGame);
+document.addEventListener("keydown", (event) => {
+    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (!started) {
+        if (event.key.length === 1 || event.key === "Enter") {
+            event.preventDefault();
+            startGame();
+        }
+        return;
+    }
+
+    if (/^[1-4]$/.test(event.key)) {
+        pads[Number(event.key) - 1].click();
     }
 });
 
@@ -41,18 +56,16 @@ function levelUp() {
     
     h2.innerText = `Level ${level}`;
 
-    let randidx = Math.floor(Math.random()*4);
-    let randcol = color[randidx];
-    let randbtn = document.querySelector(`.${randcol}`);
-    gameSeq.push(randcol);
-    gameFlash(randbtn);
+    const next = pads[Math.floor(Math.random() * pads.length)];
+    gameSeq.push(next.id);
+    gameFlash(next);
 }
-  
+
 function checkAnswer(color) {
     if (color !== gameSeq[step]) {
         const score = level - 1;
         highscore = Math.max(highscore, score);
-        h2.innerText = `Game Over! Press any key to start\nYour Score is ${score}\nHighest score is ${highscore}`;
+        h2.innerText = `Game over! Press a key or tap Restart\nYour Score is ${score}\nHighest score is ${highscore}`;
         reset();
         document.body.style.backgroundColor = "red";
         setTimeout(function(){
@@ -75,12 +88,13 @@ function btnPress() {
     checkAnswer(this.id);
 }
 
-let allbtns = document.querySelectorAll(".btn");
-for (const btn of allbtns) {
+for (const btn of pads) {
     btn.addEventListener("click",btnPress);
 }
 
 function reset() {
+    startButton.disabled = false;
+    startButton.textContent = "Restart";
     started = false;
     acceptingInput = false;
     gameSeq = [];
