@@ -64,8 +64,10 @@ function levelUp() {
 function checkAnswer(color) {
     if (color !== gameSeq[step]) {
         const score = level - 1;
+        const expected = document.getElementById(gameSeq[step]).textContent;
+        const pressed = document.getElementById(color).textContent;
         highscore = Math.max(highscore, score);
-        h2.innerText = `Game over! Press a key or tap Restart\nYour Score is ${score}\nHighest score is ${highscore}`;
+        h2.innerText = `Game over! Press a key or tap Restart\nExpected ${expected}, you pressed ${pressed}\nYour Score is ${score}\nHighest score is ${highscore}`;
         reset();
         document.body.style.backgroundColor = "red";
         setTimeout(function(){
