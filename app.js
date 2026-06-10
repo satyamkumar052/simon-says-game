@@ -13,6 +13,7 @@ const pads = Array.from(document.querySelectorAll(".btn"));
 function startGame() {
     if (started) return;
     started = true;
+    h2.classList.remove("game-over");
     startButton.disabled = true;
     startButton.textContent = "Playing";
     levelUp();
@@ -69,10 +70,7 @@ function checkAnswer(color) {
         highscore = Math.max(highscore, score);
         h2.innerText = `Game over! Press a key or tap Restart\nExpected ${expected}, you pressed ${pressed}\nYour Score is ${score}\nHighest score is ${highscore}`;
         reset();
-        document.body.style.backgroundColor = "red";
-        setTimeout(function(){
-            document.body.style.backgroundColor = "";
-        },150);
+        h2.classList.add("game-over");
         return;
     }
 

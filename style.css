@@ -74,3 +74,7 @@ button:focus-visible {
     background-color: #182132;
     color: white;
 }
+
+.game-over {
+    color: #93203c;
+}
