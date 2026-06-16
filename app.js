@@ -35,14 +35,20 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-function gameFlash(btn) {
-    btn.classList.add("flash");
-    setTimeout(function(){
-        btn.classList.remove("flash");
-        acceptingInput = true;
-    },250);
+function playSequence(index = 0) {
+    const pad = document.getElementById(gameSeq[index]);
+    pad.classList.add("flash");
+    setTimeout(() => {
+        pad.classList.remove("flash");
+        if (index + 1 < gameSeq.length) {
+            // Leave a gap so two flashes on the same pad are distinct.
+            setTimeout(() => playSequence(index + 1), 180);
+        } else {
+            h2.innerText = `Level ${level} · Your turn`;
+            acceptingInput = true;
+        }
+    }, 350);
 }
-
 
 function userFlash(btn) {
     btn.classList.add("userflash");
@@ -55,11 +61,11 @@ function levelUp() {
     step = 0;
     level++;
     
-    h2.innerText = `Level ${level}`;
+    h2.innerText = `Level ${level} · Watch`;
 
     const next = pads[Math.floor(Math.random() * pads.length)];
     gameSeq.push(next.id);
-    gameFlash(next);
+    playSequence();
 }
 
 function checkAnswer(color) {
@@ -77,6 +83,7 @@ function checkAnswer(color) {
     step++;
     if (step === gameSeq.length) {
         acceptingInput = false;
+        h2.innerText = `Level ${level} complete`;
         setTimeout(levelUp, 750);
     }
 }
