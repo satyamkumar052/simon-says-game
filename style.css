@@ -78,3 +78,13 @@ button:focus-visible {
 .game-over {
     color: #93203c;
 }
+
+#pace {
+    min-height: 44px;
+    padding: 0 0.5rem;
+    margin: 0 0.5rem 0.5rem 0.25rem;
+    background: white;
+    border: 1px solid #526074;
+    border-radius: 0.5rem;
+    font: inherit;
+}

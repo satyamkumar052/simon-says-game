@@ -8,6 +8,12 @@ let highscore = 0;
 
 const h2 = document.querySelector("h2");
 const startButton = document.querySelector("#start");
+const pace = document.querySelector("#pace");
+const speeds = {
+    slow: { flash: 600, gap: 300 },
+    normal: { flash: 350, gap: 180 },
+    fast: { flash: 220, gap: 130 },
+};
 const pads = Array.from(document.querySelectorAll(".btn"));
 
 function startGame() {
@@ -15,13 +21,14 @@ function startGame() {
     started = true;
     h2.classList.remove("game-over");
     startButton.disabled = true;
+    pace.disabled = true;
     startButton.textContent = "Playing";
     levelUp();
 }
 
 startButton.addEventListener("click", startGame);
 document.addEventListener("keydown", (event) => {
-    if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.target === pace || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
     if (!started) {
         if (event.key.length === 1 || event.key === "Enter") {
             event.preventDefault();
@@ -36,18 +43,19 @@ document.addEventListener("keydown", (event) => {
 });
 
 function playSequence(index = 0) {
+    const timing = speeds[pace.value];
     const pad = document.getElementById(gameSeq[index]);
     pad.classList.add("flash");
     setTimeout(() => {
         pad.classList.remove("flash");
         if (index + 1 < gameSeq.length) {
             // Leave a gap so two flashes on the same pad are distinct.
-            setTimeout(() => playSequence(index + 1), 180);
+            setTimeout(() => playSequence(index + 1), timing.gap);
         } else {
             h2.innerText = `Level ${level} · Your turn`;
             acceptingInput = true;
         }
-    }, 350);
+    }, timing.flash);
 }
 
 function userFlash(btn) {
@@ -101,6 +109,7 @@ for (const btn of pads) {
 
 function reset() {
     startButton.disabled = false;
+    pace.disabled = false;
     startButton.textContent = "Restart";
     started = false;
     acceptingInput = false;
