@@ -7,4 +7,4 @@ Open `index.html` in a browser. The game runs without a server or dependencies.
 3. Wait for **Your turn**, then repeat the sequence with the buttons or number keys **1** through **4**.
 4. After a mistake, tap **Restart** or press a key to play again.
 
-Your score counts completed rounds. The best score lasts until you reload the page.
+Your score counts completed rounds. Your best score is saved in this browser when local storage is available.

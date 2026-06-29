@@ -5,6 +5,13 @@ let started = false;
 let acceptingInput = false;
 let level = 0;
 let highscore = 0;
+const scoreKey = "simon-says.best";
+try {
+    const savedScore = Number(localStorage.getItem(scoreKey));
+    if (Number.isSafeInteger(savedScore) && savedScore > 0) highscore = savedScore;
+} catch {
+    // Keep the in-memory score if browser storage is unavailable.
+}
 
 const h2 = document.querySelector("h2");
 const startButton = document.querySelector("#start");
@@ -81,7 +88,6 @@ function checkAnswer(color) {
         const score = level - 1;
         const expected = document.getElementById(gameSeq[step]).textContent;
         const pressed = document.getElementById(color).textContent;
-        highscore = Math.max(highscore, score);
         h2.innerText = `Game over! Press a key or tap Restart\nExpected ${expected}, you pressed ${pressed}\nYour Score is ${score}\nHighest score is ${highscore}`;
         reset();
         h2.classList.add("game-over");
@@ -91,6 +97,14 @@ function checkAnswer(color) {
     step++;
     if (step === gameSeq.length) {
         acceptingInput = false;
+        if (level > highscore) {
+            highscore = level;
+            try {
+                localStorage.setItem(scoreKey, String(highscore));
+            } catch {
+                // Private browsing can prevent writes.
+            }
+        }
         h2.innerText = `Level ${level} complete`;
         setTimeout(levelUp, 750);
     }
